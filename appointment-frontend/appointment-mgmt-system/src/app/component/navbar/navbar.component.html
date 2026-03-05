@@ -1,0 +1,44 @@
+<div>
+    <div class="d-flex flex-column flex-shrink-0 p-3 text-white bg-dark vh-100" style="width: 280px;">
+        <a routerLink="/appointments" class="d-flex align-items-center mb-3 mb-md-0 me-md-auto text-white text-decoration-none">
+            <svg class="bi me-2" width="40" height="32">
+                <use xlink:href="#bootstrap"></use>
+            </svg>
+            <span class="fs-4">Appointment Booking</span>
+        </a>
+        <hr>
+        <ul class="nav nav-pills flex-column mb-auto">
+            <li class="nav-item" *ngIf="!isDoctor()">
+                <a routerLink="/appointments" routerLinkActive="active" class="nav-link text-white" aria-current="page">
+                    <i class="me-3 bi bi-calendar-check"> Appointments</i>
+                </a>
+            </li>
+            <li class="nav-item" *ngIf="isDoctor()">
+                <a routerLink="/doctor-dashboard" routerLinkActive="active" class="nav-link text-white">
+                    <i class="me-3 bi bi-speedometer2"> Dashboard</i>
+                </a>
+            </li>
+            <li class="nav-item" *ngIf="isAdmin()">
+                <a routerLink="/register" routerLinkActive="active" class="nav-link text-white">
+                    <i class="me-3 bi bi-person-plus"> Register User</i>
+                </a>
+            </li>
+        </ul>
+        <hr>
+        <div class="dropdown">
+            <a href="#" class="d-flex align-items-center text-white text-decoration-none dropdown-toggle"
+                id="dropdownUser1" data-bs-toggle="dropdown" aria-expanded="false">
+                <img src="https://dummyimage.com/600x600/000/fff" alt="" width="32" height="32"
+                    class="rounded-circle me-2">
+                <strong>{{ currentUser?.fullName || currentUser?.username || 'User' }}</strong>
+            </a>
+            <ul class="dropdown-menu dropdown-menu-dark text-small shadow" aria-labelledby="dropdownUser1">
+                <li><a class="dropdown-item disabled">Role: {{ currentUser?.role }}</a></li>
+                <li>
+                    <hr class="dropdown-divider">
+                </li>
+                <li><a class="dropdown-item" (click)="logout()" style="cursor: pointer;">Sign out</a></li>
+            </ul>
+        </div>
+    </div>
+</div>

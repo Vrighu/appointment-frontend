@@ -1,0 +1,6 @@
+<div class="d-flex flex-row vh-100">
+  <app-navbar *ngIf="authService.isLoggedIn()"></app-navbar>
+  <div class="container vh-100 w-100 overflow-auto" [style.background-color]="authService.isLoggedIn() ? 'lightgray' : 'white'">
+    <router-outlet></router-outlet>
+  </div>
+</div>

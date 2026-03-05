@@ -1,0 +1,135 @@
+<div class="dashboard-container">
+  <!-- Header Section -->
+  <div class="dashboard-header">
+    <div class="header-content">
+      <h1 class="dashboard-title">
+        <i class="bi bi-stethoscope me-3"></i>
+        Doctor Dashboard
+      </h1>
+      <div class="doctor-info">
+        <span class="doctor-name">Dr. {{ currentUser?.fullName || currentUser?.username }}</span>
+        <div class="availability-toggle">
+          <label class="switch">
+            <input type="checkbox" [checked]="isAvailable" (change)="toggleAvailability()">
+            <span class="slider round"></span>
+          </label>
+          <span class="availability-text" [class.available]="isAvailable">
+            {{ isAvailable ? 'Available' : 'Not Available' }}
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stats Cards -->
+  <div class="stats-container" *ngIf="!loading">
+    <div class="stat-card total">
+      <div class="stat-icon"><i class="bi bi-calendar-check"></i></div>
+      <div class="stat-details">
+        <h3>{{ totalAppointments }}</h3>
+        <p>Total Appointments</p>
+      </div>
+    </div>
+    
+    <div class="stat-card scheduled">
+      <div class="stat-icon"><i class="bi bi-clock-history"></i></div>
+      <div class="stat-details">
+        <h3>{{ scheduledCount }}</h3>
+        <p>Scheduled</p>
+      </div>
+    </div>
+    
+    <div class="stat-card completed">
+      <div class="stat-icon"><i class="bi bi-check-circle"></i></div>
+      <div class="stat-details">
+        <h3>{{ completedCount }}</h3>
+        <p>Completed</p>
+      </div>
+    </div>
+    
+    <div class="stat-card cancelled">
+      <div class="stat-icon"><i class="bi bi-x-circle"></i></div>
+      <div class="stat-details">
+        <h3>{{ cancelledCount + dnhCount }}</h3>
+        <p>Cancelled/DNH</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Loading State -->
+  <div class="loading-container" *ngIf="loading">
+    <div class="spinner"></div>
+    <p>Loading your appointments...</p>
+  </div>
+
+  <!-- Today's Appointments -->
+  <div class="appointments-section" *ngIf="!loading && todayAppointments.length > 0">
+    <div class="section-header">
+      <h2><i class="bi bi-calendar-day me-2"></i>Today's Appointments</h2>
+      <button class="btn-refresh" (click)="refreshData()">
+        <i class="bi bi-arrow-clockwise"></i> Refresh
+      </button>
+    </div>
+    <div class="appointments-grid">
+      <div class="appointment-card today" *ngFor="let apt of todayAppointments">
+        <div class="card-header">
+          <span class="time">{{ formatTime(apt.appointmentDateTime) }}</span>
+          <span [ngClass]="getStatusClass(apt.status)">{{ apt.status }}</span>
+        </div>
+        <div class="card-body">
+          <h4><i class="bi bi-person-fill me-2"></i>{{ apt.patientName }}</h4>
+          <p class="description">{{ apt.description }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Upcoming Appointments -->
+  <div class="appointments-section" *ngIf="!loading && upcomingAppointments.length > 0">
+    <div class="section-header">
+      <h2><i class="bi bi-calendar3 me-2"></i>Upcoming Appointments</h2>
+    </div>
+    <div class="appointments-list">
+      <div class="appointment-item" *ngFor="let apt of upcomingAppointments">
+        <div class="item-time">
+          <i class="bi bi-clock"></i>
+          <span>{{ formatDateTime(apt.appointmentDateTime) }}</span>
+        </div>
+        <div class="item-patient">
+          <i class="bi bi-person"></i>
+          <span>{{ apt.patientName }}</span>
+        </div>
+        <div class="item-description">{{ apt.description }}</div>
+        <span [ngClass]="getStatusClass(apt.status)">{{ apt.status }}</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Past Appointments -->
+  <div class="appointments-section" *ngIf="!loading && pastAppointments.length > 0">
+    <div class="section-header">
+      <h2><i class="bi bi-clock-history me-2"></i>Past Appointments</h2>
+    </div>
+    <div class="appointments-list past">
+      <div class="appointment-item" *ngFor="let apt of pastAppointments.slice(0, 10)">
+        <div class="item-time">
+          <i class="bi bi-clock"></i>
+          <span>{{ formatDateTime(apt.appointmentDateTime) }}</span>
+        </div>
+        <div class="item-patient">
+          <i class="bi bi-person"></i>
+          <span>{{ apt.patientName }}</span>
+        </div>
+        <div class="item-description">{{ apt.description }}</div>
+        <span [ngClass]="getStatusClass(apt.status)">{{ apt.status }}</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- No Appointments Message -->
+  <div class="no-data" *ngIf="!loading && totalAppointments === 0">
+    <i class="bi bi-calendar-x"></i>
+    <h3>No Appointments Found</h3>
+    <p>You don't have any appointments scheduled yet.</p>
+  </div>
+</div>

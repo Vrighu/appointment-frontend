@@ -1,0 +1,640 @@
+/* Sophisticated Appointment Management */
+
+.appointment-container {
+  min-height: 100vh;
+  padding: 40px 24px;
+  position: relative;
+  overflow: hidden;
+}
+
+.appointment-container > .card,
+.appointment-container > div:not(.medical-bg-animation) {
+  position: relative;
+  z-index: 10;
+}
+
+/* Hospital-themed Geometric Background Animation */
+.appointment-container::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  background-image: 
+    /* Medical crosses */
+    radial-gradient(circle at 20% 30%, rgba(118, 75, 162, 0.03) 0%, transparent 50%),
+    radial-gradient(circle at 80% 70%, rgba(142, 84, 233, 0.03) 0%, transparent 50%),
+    /* Plus signs pattern */
+    linear-gradient(90deg, transparent 48%, rgba(102, 126, 234, 0.02) 48%, rgba(102, 126, 234, 0.02) 52%, transparent 52%),
+    linear-gradient(0deg, transparent 48%, rgba(102, 126, 234, 0.02) 48%, rgba(102, 126, 234, 0.02) 52%, transparent 52%);
+  background-size: 100% 100%, 100% 100%, 80px 80px, 80px 80px;
+  background-position: 0% 0%, 0% 0%, 0 0, 0 0;
+  animation: medicalFloat 20s ease-in-out infinite;
+}
+
+@keyframes medicalFloat {
+  0%, 100% {
+    background-position: 0% 0%, 0% 0%, 0 0, 0 0;
+  }
+  25% {
+    background-position: 10% 20%, -5% 15%, 20px 20px, -10px 10px;
+  }
+  50% {
+    background-position: 20% 10%, -10% 25%, 40px 0, -20px 20px;
+  }
+  75% {
+    background-position: 10% -5%, -15% 10%, 20px -20px, -10px 10px;
+  }
+}
+
+/* Floating medical symbols */
+.appointment-container::after {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  background-image: 
+    /* Heartbeat pulse lines */
+    linear-gradient(90deg, transparent 0%, transparent 40%, rgba(118, 75, 162, 0.06) 45%, rgba(118, 75, 162, 0.06) 48%, transparent 48%, transparent 52%, rgba(118, 75, 162, 0.06) 52%, rgba(118, 75, 162, 0.06) 55%, transparent 60%, transparent 100%);
+  background-size: 200px 2px;
+  background-position: 0 20%, 0 80%;
+  background-repeat: repeat-x;
+  animation: pulseMove 8s linear infinite;
+}
+
+@keyframes pulseMove {
+  0% {
+    background-position: 0 20%, 0 80%;
+  }
+  100% {
+    background-position: 200px 20%, 200px 80%;
+  }
+}
+
+/* Medical cross elements */
+.card::before {
+  content: '✚';
+  position: absolute;
+  font-size: 120px;
+  color: rgba(102, 126, 234, 0.02);
+  top: -20px;
+  right: -20px;
+  z-index: 0;
+  animation: rotateSymbol 20s linear infinite;
+}
+
+@keyframes rotateSymbol {
+  0% {
+    transform: rotate(0deg) scale(1);
+    opacity: 0.02;
+  }
+  50% {
+    transform: rotate(180deg) scale(1.1);
+    opacity: 0.04;
+  }
+  100% {
+    transform: rotate(360deg) scale(1);
+    opacity: 0.02;
+  }
+}
+
+/* Floating Medical Symbols Animation */
+.medical-bg-animation {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.floating-symbol {
+  position: absolute;
+  font-size: 40px;
+  opacity: 0.15;
+  animation: floatAcross 15s linear infinite;
+}
+
+.floating-symbol.cross {
+  color: rgba(102, 126, 234, 0.4);
+  font-size: 50px;
+}
+
+.floating-symbol.heart {
+  color: rgba(255, 107, 129, 0.3);
+  font-size: 45px;
+}
+
+.floating-symbol.pill {
+  font-size: 35px;
+}
+
+.floating-symbol.stethoscope {
+  font-size: 38px;
+}
+
+.floating-symbol:nth-child(1) {
+  top: 10%;
+  left: -10%;
+  animation-duration: 20s;
+}
+
+.floating-symbol.delay-1 {
+  top: 30%;
+  left: -10%;
+  animation-duration: 25s;
+  animation-delay: 2s;
+}
+
+.floating-symbol.delay-2 {
+  top: 50%;
+  left: -10%;
+  animation-duration: 22s;
+  animation-delay: 4s;
+}
+
+.floating-symbol.delay-3 {
+  top: 70%;
+  left: -10%;
+  animation-duration: 28s;
+  animation-delay: 6s;
+}
+
+.floating-symbol.delay-4 {
+  top: 20%;
+  left: -10%;
+  animation-duration: 24s;
+  animation-delay: 8s;
+}
+
+.floating-symbol.delay-5 {
+  top: 60%;
+  left: -10%;
+  animation-duration: 26s;
+  animation-delay: 10s;
+}
+
+@keyframes floatAcross {
+  0% {
+    transform: translateX(0) translateY(0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.15;
+  }
+  90% {
+    opacity: 0.15;
+  }
+  100% {
+    transform: translateX(120vw) translateY(-50px) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* Elegant Card Design */
+.card {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  margin-bottom: 24px;
+  overflow: visible;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  z-index: 1;
+}
+
+.card:hover {
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.9);
+}
+
+.card-header {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background-size: 200% 200%;
+  animation: gradientShift 5s ease infinite;
+  color: white;
+  padding: 24px 32px;
+  font-weight: 600;
+  font-size: 18px;
+  border: none;
+  display: flex;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.card-header i {
+  font-size: 20px;
+  margin-right: 8px;
+}
+
+.card-body {
+  padding: 32px;
+  position: relative;
+  z-index: 2;
+}
+
+/* Form Elements */
+.form-group {
+  margin-bottom: 0;
+}
+
+.form-label {
+  font-weight: 500;
+  color: #1a1a2e;
+  margin-bottom: 8px;
+  font-size: 14px;
+  display: block;
+}
+
+.form-control, .form-select {
+  border: 1px solid #e0e0e0;
+  border-radius: 10px;
+  padding: 12px 16px;
+  font-size: 14px;
+  transition: all 0.3s ease;
+  background: rgba(250, 250, 250, 0.6);
+  width: 100%;
+}
+
+.form-control:focus, .form-select:focus {
+  border-color: #667eea;
+  box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+  background: rgba(255, 255, 255, 0.8);
+  outline: none;
+}
+
+/* Buttons - Unified Gradient */
+.custom-create-btn, .custom-create, .custom-update {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  background-size: 200% 200%;
+  animation: gradientShift 3s ease infinite;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 24px;
+  font-weight: 600;
+  font-size: 13px;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+}
+
+.custom-create-btn:hover, .custom-create:hover, .custom-update:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+  color: white;
+}
+
+.btn-secondary {
+  background: linear-gradient(135deg, #8e54e9, #4568dc);
+  background-size: 200% 200%;
+  animation: gradientShift 3s ease infinite;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 12px 28px;
+  font-weight: 600;
+  font-size: 14px;
+  transition: all 0.3s ease;
+}
+
+.btn-secondary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(142, 84, 233, 0.4);
+}
+
+.custom-delete {
+  background: linear-gradient(135deg, rgba(102, 126, 234, 0.8), rgba(118, 75, 162, 0.8));
+  background-size: 200% 200%;
+  animation: gradientShift 3s ease infinite;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 24px;
+  font-weight: 600;
+  font-size: 13px;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  white-space: nowrap;
+  opacity: 0.9;
+}
+
+.custom-delete:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px rgba(102, 126, 234, 0.5);
+  opacity: 1;
+}
+
+/* Table Container */
+.table-responsive {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border-radius: 12px;
+}
+
+/* Table Styles */
+.table {
+  margin-bottom: 0;
+  border-collapse: separate;
+  border-spacing: 0;
+  min-width: 100%;
+  table-layout: auto;
+}
+
+.table thead {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  background-size: 200% 200%;
+  animation: gradientShift 5s ease infinite;
+  color: white;
+}
+
+.table thead th {
+  border: none;
+  padding: 16px 12px;
+  font-weight: 600;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.table tbody tr {
+  transition: all 0.2s ease;
+  background: transparent;
+}
+
+.table tbody tr:hover {
+  background: rgba(102, 126, 234, 0.08);
+}
+
+.table tbody td {
+  padding: 16px 12px;
+  vertical-align: middle;
+  border-bottom: 1px solid #f0f0f0;
+  font-size: 14px;
+  color: #1a1a2e;
+  white-space: nowrap;
+}
+
+.table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Status Badges - Simplified with Opacity Variations */
+.badge {
+  padding: 8px 16px;
+  border-radius: 24px;
+  font-weight: 600;
+  font-size: 11px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 100px;
+  transition: all 0.3s ease;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  background-size: 200% 200%;
+  animation: gradientShift 4s ease infinite;
+  color: white;
+  border: none;
+}
+
+.badge:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+}
+
+span.badge.bg-primary {
+  opacity: 0.6 !important;
+  background: linear-gradient(135deg, #764ba2, #8e54e9) !important;
+  background-size: 200% 200% !important;
+  animation: gradientShift 4s ease infinite !important;
+  color: white !important;
+  border: none !important;
+}
+
+span.badge.bg-success {
+  opacity: 0.6 !important;
+  background: linear-gradient(135deg, #764ba2, #8e54e9) !important;
+  background-size: 200% 200% !important;
+  animation: gradientShift 4s ease infinite !important;
+  color: white !important;
+  border: none !important;
+}
+
+span.badge.bg-danger {
+  opacity: 0.6 !important;
+  background: linear-gradient(135deg, #764ba2, #8e54e9) !important;
+  background-size: 200% 200% !important;
+  animation: gradientShift 4s ease infinite !important;
+  color: white !important;
+  border: none !important;
+}
+
+span.badge.bg-warning {
+  opacity: 0.6 !important;
+  background: linear-gradient(135deg, #764ba2, #8e54e9) !important;
+  background-size: 200% 200% !important;
+  animation: gradientShift 4s ease infinite !important;
+  color: white !important;
+  border: none !important;
+}
+
+span.badge.bg-warning.text-dark {
+  color: white !important;
+}
+
+/* Custom Status Badge - Unified Style */
+.status-badge {
+  padding: 8px 16px;
+  border-radius: 24px;
+  font-weight: 600;
+  font-size: 11px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 100px;
+  transition: all 0.3s ease;
+  background: linear-gradient(135deg, #764ba2, #8e54e9);
+  background-size: 200% 200%;
+  animation: gradientShift 4s ease infinite;
+  color: white;
+  border: none;
+  opacity: 0.6;
+}
+
+.status-badge:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+}
+
+/* Search Section */
+.card-header .d-flex {
+  gap: 12px;
+}
+
+.form-select {
+  min-width: 150px;
+}
+
+input[type="text"] {
+  min-width: 200px;
+}
+
+/* Pagination */
+.pagination {
+  margin-bottom: 0;
+}
+
+.page-item .page-link {
+  border: 1px solid #e0e0e0;
+  color: #667eea;
+  padding: 10px 16px;
+  margin: 0 4px;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  font-weight: 500;
+}
+
+.page-item .page-link:hover {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: white;
+  border-color: #667eea;
+  transform: translateY(-2px);
+}
+
+.page-item.disabled .page-link {
+  background: #f8f9fa;
+  border-color: #e0e0e0;
+  color: #6c757d;
+}
+
+.page-item.active .page-link {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  border-color: #667eea;
+  color: white;
+}
+
+/* Spacing */
+.d-flex.flex-row {
+  gap: 16px;
+}
+
+.w-100 {
+  width: 100%;
+}
+
+.mt-1 {
+  margin-top: 12px;
+}
+
+.mt-2 {
+  margin-top: 24px;
+}
+
+.mb-2 {
+  margin-top: 24px;
+}
+
+/* Icons */
+i.bi {
+  vertical-align: middle;
+}
+
+/* Form Select Styling */
+.form-select {
+  font-size: 13px;
+  padding: 8px 12px;
+}
+
+.form-select:disabled {
+  background-color: #f0f0f0;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+  .table {
+    font-size: 13px;
+  }
+  
+  .table thead th,
+  .table tbody td {
+    padding: 12px 8px;
+  }
+  
+  .badge {
+    min-width: 90px;
+    font-size: 10px;
+    padding: 6px 12px;
+  }
+}
+
+@media (max-width: 768px) {
+  .appointment-container {
+    padding: 20px 12px;
+  }
+  
+  .card-body {
+    padding: 16px;
+  }
+  
+  .card-header {
+    padding: 16px 20px;
+    font-size: 16px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  
+  .table {
+    font-size: 12px;
+  }
+  
+  .table thead th,
+  .table tbody td {
+    padding: 10px 6px;
+  }
+  
+  .custom-create-btn,
+  .custom-create,
+  .custom-update,
+  .custom-delete {
+    font-size: 11px;
+    padding: 6px 12px;
+  }
+  
+  .badge {
+    min-width: 80px;
+    font-size: 9px;
+    padding: 5px 10px;
+  }
+}

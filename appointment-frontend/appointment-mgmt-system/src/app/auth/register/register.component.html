@@ -1,0 +1,96 @@
+<div class="register-container">
+  <div class="register-card">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <h2>Register New User</h2>
+      <button class="btn btn-outline-secondary btn-sm" (click)="backToAppointments()">
+        Back to Appointments
+      </button>
+    </div>
+
+    <form [formGroup]="registerForm" (ngSubmit)="register()">
+      <div class="mb-3">
+        <label for="username" class="form-label">Username <span class="text-danger">*</span></label>
+        <input 
+          type="text" 
+          class="form-control" 
+          id="username" 
+          formControlName="username"
+          placeholder="Enter username"
+          [class.is-invalid]="registerForm.get('username')?.invalid && registerForm.get('username')?.touched">
+        <div class="invalid-feedback">
+          Username is required (minimum 3 characters)
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label for="fullName" class="form-label">Full Name <span class="text-danger">*</span></label>
+        <input 
+          type="text" 
+          class="form-control" 
+          id="fullName" 
+          formControlName="fullName"
+          placeholder="Enter full name"
+          [class.is-invalid]="registerForm.get('fullName')?.invalid && registerForm.get('fullName')?.touched">
+        <div class="invalid-feedback">
+          Full name is required
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label for="email" class="form-label">Email <span class="text-danger">*</span></label>
+        <input 
+          type="email" 
+          class="form-control" 
+          id="email" 
+          formControlName="email"
+          placeholder="Enter email"
+          [class.is-invalid]="registerForm.get('email')?.invalid && registerForm.get('email')?.touched">
+        <div class="invalid-feedback">
+          Valid email is required
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label for="password" class="form-label">Password <span class="text-danger">*</span></label>
+        <input 
+          type="password" 
+          class="form-control" 
+          id="password" 
+          formControlName="password"
+          placeholder="Enter password"
+          [class.is-invalid]="registerForm.get('password')?.invalid && registerForm.get('password')?.touched">
+        <div class="invalid-feedback">
+          Password is required (minimum 6 characters)
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label for="role" class="form-label">Role <span class="text-danger">*</span></label>
+        <select class="form-select" id="role" formControlName="role">
+          <option value="HOSPITAL_STAFF">Hospital Staff</option>
+          <option value="DOCTOR">Doctor</option>
+          <option value="ADMIN">Administrator</option>
+        </select>
+      </div>
+
+      <div class="alert alert-success" *ngIf="successMessage">
+        {{ successMessage }}
+      </div>
+
+      <div class="alert alert-danger" *ngIf="errorMessage">
+        {{ errorMessage }}
+      </div>
+
+      <button 
+        type="submit" 
+        class="btn btn-primary w-100"
+        [disabled]="isLoading">
+        <span *ngIf="!isLoading">Register User</span>
+        <span *ngIf="isLoading">
+          <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+          Registering...
+        </span>
+      </button>
+    </form>
+  </div>
+</div>
